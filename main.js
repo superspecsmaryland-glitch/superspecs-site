@@ -396,3 +396,74 @@
   }
 
 })();
+
+/* ===== VIDEO MODAL ===== */
+(function () {
+  const modal = document.getElementById('videoModal');
+  const modalVideo = document.getElementById('modalVideo');
+  const closeBtn = document.getElementById('videoModalClose');
+  const backdrop = document.getElementById('videoModalBackdrop');
+
+  if (!modal || !modalVideo) return;
+
+  function openModal(videoSrc) {
+    modalVideo.src = videoSrc;
+    modal.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    // Play after a small delay to allow modal animation
+    setTimeout(function () {
+      modalVideo.play().catch(function () {});
+    }, 200);
+    // Focus trap
+    closeBtn && closeBtn.focus();
+  }
+
+  function closeModal() {
+    modalVideo.pause();
+    modalVideo.src = '';
+    modal.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+
+  // Wire up all play triggers
+  document.querySelectorAll('.explainer-thumb').forEach(function (thumb) {
+    function handleActivate(e) {
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.type === 'keydown') e.preventDefault();
+      const videoSrc = thumb.getAttribute('data-video');
+      if (videoSrc) openModal(videoSrc);
+    }
+    thumb.addEventListener('click', handleActivate);
+    thumb.addEventListener('keydown', handleActivate);
+  });
+
+  closeBtn && closeBtn.addEventListener('click', closeModal);
+  backdrop && backdrop.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hasAttribute('hidden')) closeModal();
+  });
+})();
+
+/* ===== LOCATION AREA TAG HOVER ===== */
+(function () {
+  // Animate area tags in on scroll
+  const tags = document.querySelectorAll('.area-tag');
+  if (!('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  tags.forEach(function (tag, i) {
+    tag.style.opacity = '0';
+    tag.style.transform = 'translateY(10px)';
+    tag.style.transition = 'opacity 0.4s ease ' + (i * 0.05) + 's, transform 0.4s ease ' + (i * 0.05) + 's';
+    obs.observe(tag);
+  });
+})();
