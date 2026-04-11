@@ -2118,3 +2118,12 @@ a.contact-item:hover {
   font-weight: 600;
 }
 .footer-fb:hover { opacity: 0.8; }
+
+/* ===== PRE-INSPECTION PRICE NOTE ===== */
+.price-sqft {
+  font-weight: 400;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  display: block;
+  margin-top: 2px;
+}
